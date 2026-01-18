@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>R.D.C.S CYBER SECURITY</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:#00ffcc;
+  font-family:monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.terminal{
+  width:90%;
+  max-width:420px;
+  border:2px solid red;
+  padding:20px;
+  box-shadow:0 0 25px red;
+  text-align:center;
+}
+
+.logo{
+  width:170px;
+  border-radius:50%;
+  box-shadow:0 0 30px red;
+  margin-bottom:10px;
+}
+
+h1{
+  color:#00ff00;
+  margin-bottom:5px;
+}
+
+p{
+  margin:4px;
+  letter-spacing:2px;
+}
+
+input, textarea, select{
+  width:100%;
+  background:black;
+  border:1px solid #00ffcc;
+  color:#00ffcc;
+  padding:10px;
+  margin-top:10px;
+  font-family:monospace;
+}
+
+button{
+  width:100%;
+  background:red;
+  border:none;
+  color:black;
+  padding:12px;
+  margin-top:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#00ffcc;
+}
+
+.cursor{
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%{opacity:1}
+  50%{opacity:0}
+  100%{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+  <img src="logo.png" class="logo">
+
+  <h1>R.D.C.S CYBER SECURITY</h1>
+  <p>★ RDCS ARMY ★</p>
+  <p>★ S.ADMIN ★</p>
+  <p>★ MUNNA ★</p>
+  <p>ACCESS TERMINAL<span class="cursor">_</span></p>
+
+  <form action="mailto:mdmaynoddin197@gmail.com" method="post" enctype="text/plain">
+
+    <input type="text" name="Name" placeholder="Your Name" required>
+    <input type="email" name="Email" placeholder="Your Email" required>
+    <input type="text" name="Phone" placeholder="01XXXXXXXXX" required>
+
+    <select name="Service">
+      <option>Facebook Service</option>
+      <option>TikTok Service</option>
+      <option>Instagram Service</option>
+      <option>Cyber Security Help</option>
+    </select>
+
+    <textarea name="Details" rows="4" placeholder="Write details here..." required></textarea>
+
+    <button type="submit">SUBMIT REQUEST</button>
+  </form>
+</div>
+
+<!-- Sounds -->
+<audio id="beep" src="beep.mp3"></audio>
+<audio id="typeSound" src="type.mp3"></audio>
+<audio id="submitSound" src="submit.mp3"></audio>
+
+<script>
+window.onload = ()=>{
+  document.getElementById("beep").play().catch(()=>{});
+};
+
+document.querySelectorAll("input, textarea, select").forEach(el=>{
+  el.addEventListener("keydown", ()=>{
+    let s = document.getElementById("typeSound");
+    s.currentTime = 0;
+    s.play().catch(()=>{});
+  });
+});
+
+document.querySelector("form").addEventListener("submit", ()=>{
+  document.getElementById("submitSound").play();
+});
+</script>
+
+</body>
+</html>
